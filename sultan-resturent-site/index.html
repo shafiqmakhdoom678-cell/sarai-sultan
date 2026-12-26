@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sarai Sultan Restaurant — Hafizabad Road, Nokhar, Gujranwala</title>
+    <style>
+        :root {
+            --bg: #120c09;
+            --surface: #1e140f;
+            --card: #271a14;
+            --text: #f9f3ec;
+            --muted: #cbb9a9;
+            --accent: #e09f3e;
+            --accent-dark: #b9771c;
+            --border: rgba(255, 255, 255, 0.12);
+            --danger: #e05a47;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.5;
+            padding-bottom: 92px;
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 30;
+            background: rgba(18, 12, 9, 0.92);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 14px 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .brand h1 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--accent);
+        }
+
+        .brand p {
+            font-size: 0.8rem;
+            color: var(--muted);
+        }
+
+        .nav-actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            border: 1px solid var(--border);
+            background: var(--card);
+            color: var(--text);
+            padding: 9px 14px;
+            border-radius: 10px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: #160e09;
+            border-color: transparent;
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-dark);
+            color: #fff;
+        }
+
+        .container {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 20px 18px;
+        }
+
+        .hero {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 18px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 18px;
+            margin-bottom: 22px;
+        }
+
+        .hero-copy h2 {
+            font-size: 1.7rem;
+            line-height: 1.2;
+            margin-bottom: 8px;
+        }
+
+        .hero-copy p {
+            color: var(--muted);
+            font-size: 0.95rem;
+            margin-bottom: 14px;
+        }
+
+        .badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+
+        .badge {
+            background: rgba(224, 159, 62, 0.14);
+            border: 1px solid rgba(224, 159, 62, 0.35);
+            color: #ffd58a;
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 0.8rem;
+        }
+
+        .video-box {
+            position: relative;
+            border-radius: 14px;
+            overflow: hidden;
+            background: #000;
+            border: 1px solid var(--border);
+            min-height: 230px;
+        }
+
+        .video-box video {
+            width: 100%;
+            height: 100%;
+            max-height: 310px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .video-tag {
+            position: absolute;
+            bottom: 10px;
+            left: 10px;
+            background: rgba(0, 0, 0, 0.7);
+            color: #fff;
+            font-size: 0.75rem;
+            padding: 4px 9px;
+            border-radius: 8px;
+        }
+
+        .controls {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .search-row {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .search-row input {
+            flex: 1;
+            min-width: 220px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            color: var(--text);
+            padding: 11px 14px;
+            border-radius: 12px;
+            font-size: 0.95rem;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding-bottom: 4px;
+        }
+
+        .tab {
+            white-space: nowrap;
+            padding: 8px 14px;
+            border-radius: 999px;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            color: var(--muted);
+            cursor: pointer;
+            font-size: 0.88rem;
+            font-weight: 600;
+        }
+
+        .tab.active {
+            background: var(--accent);
+            color: #160e09;
+            border-color: transparent;
+        }
+
+        .section-title {
+            font-size: 1.2rem;
+            margin: 22px 0 12px;
+            color: var(--accent);
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 6px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 12px;
+        }
+
+        .item-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .item-name {
+            font-weight: 700;
+            font-size: 1rem;
+        }
+
+        .item-sub {
+            font-size: 0.82rem;
+            color: var(--muted);
+            margin-top: 2px;
+        }
+
+        .variants {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .var-btn {
+            flex: 1;
+            min-width: 110px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            color: var(--text);
+            padding: 8px 10px;
+            border-radius: 10px;
+            cursor: pointer;
+            text-align: left;
+            font-size: 0.84rem;
+        }
+
+        .var-btn:hover {
+            border-color: var(--accent);
+        }
+
+        .var-btn strong {
+            display: block;
+            color: var(--accent);
+            font-size: 0.92rem;
+        }
+
+        .cart-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            z-index: 40;
+            background: #1b120d;
+            border-top: 1px solid var(--accent);
+            padding: 12px 18px;
+        }
+
+        .cart-bar-inner {
+            max-width: 1120px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .drawer-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.65);
+            z-index: 50;
+            display: none;
+            justify-content: flex-end;
+        }
+
+        .drawer-backdrop.open {
+            display: flex;
+        }
+
+        .drawer {
+            width: 100%;
+            max-width: 420px;
+            background: var(--surface);
+            height: 100%;
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            overflow-y: auto;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            background: var(--card);
+            padding: 10px 12px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+        }
+
+        .qty-controls {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .qty-btn {
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            color: var(--text);
+            cursor: pointer;
+            font-weight: 700;
+        }
+
+        .note-box {
+            width: 100%;
+            background: var(--card);
+            border: 1px solid var(--border);
+            color: var(--text);
+            border-radius: 10px;
+            padding: 10px;
+            font-size: 0.9rem;
+            min-height: 70px;
+        }
+
+        .footer-info {
+            margin-top: 28px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 18px;
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 820px) {
+            .hero {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="nav">
+            <div class="brand">
+                <h1 id="brandTitle">Sarai Sultan Restaurant</h1>
+                <p id="brandSub">Hafizabad Road, Nokhar, Gujranwala</p>
+            </div>
+            <div class="nav-actions">
+                <a class="btn" id="mapsLink" target="_blank" rel="noopener">Location Map</a>
+                <button class="btn btn-primary" onclick="toggleCart(true)">Order (<span
+                        id="headerCount">0</span>)</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="hero">
+            <div class="hero-copy">
+                <div class="badges">
+                    <span class="badge">Karahi &amp; BBQ</span>
+                    <span class="badge">Juice Corner &amp; Shakes</span>
+                    <span class="badge">Fresh Cream Chaat</span>
+                </div>
+                <h2>Fresh Desi Karahi, BBQ &amp; Shakes in Nokhar</h2>
+                <p>Order directly on WhatsApp with exact menu rates. Delivery charges (if any) are confirmed at
+                    checkout.</p>
+                <div class="nav-actions">
+                    <a class="btn btn-primary" href="#menuSection">Browse Menu</a>
+                    <a class="btn" id="callLink">Call Restaurant</a>
+                </div>
+            </div>
+            <div class="video-box">
+                <video id="promoVideo" autoplay loop muted playsinline>
+                    <source src="sultan-promo.mp4" type="video/mp4" />
+                </video>
+                <span class="video-tag">Promo Loop (Auto-Play)</span>
+            </div>
+        </section>
+
+        <section id="menuSection">
+            <div class="controls">
+                <div class="search-row">
+                    <input id="searchInput" type="search" placeholder="Search karahi, tikka, biryani, juice, shake..."
+                        oninput="renderMenu()" />
+                </div>
+                <div class="tabs" id="categoryTabs"></div>
+            </div>
+            <div id="menuContainer"></div>
+        </section>
+
+        <section class="footer-info">
+            <strong>Sarai Sultan Restaurant (سرائے سلطان ریستورانٹ)</strong><br />
+            Address: Hafizabad Road, Nokhar, Gujranwala (Opposite Abbas Patwari Wala Pump)<br />
+            Contacts on Card: Rizwan Sultan (0309-7343640) • Usman Sultan (0341-7228966, 0300-6268249)
+        </section>
+    </main>
+
+    <div class="cart-bar">
+        <div class="cart-bar-inner">
+            <div>
+                <strong id="barCount">0 items</strong> • <span id="barTotal">PKR 0</span>
+            </div>
+            <button class="btn btn-primary" onclick="toggleCart(true)">View Order &amp; WhatsApp</button>
+        </div>
+    </div>
+
+    <div class="drawer-backdrop" id="cartDrawer" onclick="backdropClose(event)">
+        <div class="drawer">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+                <h3>Your WhatsApp Order</h3>
+                <button class="btn" onclick="toggleCart(false)">Close</button>
+            </div>
+            <div id="cartItems" style="display:flex;flex-direction:column;gap:8px;"></div>
+            <textarea class="note-box" id="customerNote"
+                placeholder="Customer name, street/address in Nokhar, or spice notes..."></textarea>
+            <div style="display:flex;justify-content:space-between;font-weight:700;font-size:1.05rem;">
+                <span>Subtotal</span>
+                <span id="drawerTotal">PKR 0</span>
+            </div>
+            <button class="btn btn-primary" onclick="sendWhatsAppOrder()">Send Order on WhatsApp</button>
+            <button class="btn" style="color:var(--danger);" onclick="clearCart()">Clear Cart</button>
+        </div>
+    </div>
+
+    <script>
+        // UPDATE THESE 3 FIELDS BEFORE PUBLISHING:
+        const CONFIG = {
+            name: "Sarai Sultan Restaurant",
+            area: "Hafizabad Road, Nokhar, Gujranwala",
+            whatsappNumber: "923006268249", // Digits only, no + or spaces
+            phoneDisplay: "0300-6268249",
+            promoVideo: "sultan-promo.mp4",
+            mapsQuery: "https://www.google.com/maps/search/?api=1&query=Hafizabad+Road+Nokhar+Gujranwala"
+        };
+
+        const MENU = [
+            // Mutton Karahi
+            {cat: "Mutton Karahi", name: "Sultan Special Mutton Karahi", prices: {"1/2 KG": 2000, "1 KG": 4000}},
+            {cat: "Mutton Karahi", name: "Mutton White Karahi", prices: {"1/2 KG": 1900, "1 KG": 3800}},
+            {cat: "Mutton Karahi", name: "Mutton Red Karahi", prices: {"1/2 KG": 1800, "1 KG": 3600}},
+
+            // Beef Karahi
+            {cat: "Beef Karahi", name: "Sultan Special Beef Karahi", prices: {"1/2 KG": 1200, "1 KG": 2400}},
+            {cat: "Beef Karahi", name: "Beef White Karahi", prices: {"1/2 KG": 1100, "1 KG": 2200}},
+            {cat: "Beef Karahi", name: "Beef Red Karahi", prices: {"1/2 KG": 1000, "1 KG": 2000}},
+            {cat: "Beef Karahi", name: "Beef Kabab Masala", prices: {"1/2 KG": 1100, "1 KG": 2200}},
+
+            // Chicken Karahi
+            {cat: "Chicken Karahi", name: "Desi Chicken Karahi", prices: {"1 KG": 2600}},
+            {cat: "Chicken Karahi", name: "Special Chicken Karahi", prices: {"1/2 KG": 900, "1 KG": 1800}},
+            {cat: "Chicken Karahi", name: "Chicken Achari Karahi", prices: {"1/2 KG": 850, "1 KG": 1700}},
+            {cat: "Chicken Karahi", name: "Chicken Karahi", prices: {"1/2 KG": 800, "1 KG": 1600}},
+            {cat: "Chicken Karahi", name: "Chicken Shinwari Karahi", prices: {"1/2 KG": 900, "1 KG": 1800}},
+            {cat: "Chicken Karahi", name: "Chicken Handi", prices: {"1/2 KG": 850, "1 KG": 1700}},
+            {cat: "Chicken Karahi", name: "Chicken Ginger", prices: {"1/2 KG": 600, "1 KG": 1200}},
+            {cat: "Chicken Karahi", name: "Chicken Kabab Masala", prices: {"1/2 KG": 1000, "1 KG": 2000}},
+            {cat: "Chicken Karahi", name: "Chicken Tikka Karahi", prices: {"1/2 KG": 1100, "1 KG": 2200}},
+
+            // Biryani
+            {cat: "Biryani", name: "BBQ Biryani", prices: {"Plate": 600}},
+
+            // Sabzi & Daal
+            {cat: "Sabzi & Daal", name: "Shahi Daal", prices: {"Plate": 450}},
+            {cat: "Sabzi & Daal", name: "Daal Mash", prices: {"Plate": 250}},
+            {cat: "Sabzi & Daal", name: "Daal Chana", prices: {"Plate": 200}},
+            {cat: "Sabzi & Daal", name: "Sabzi", prices: {"Plate": 200}},
+            {cat: "Sabzi & Daal", name: "Chicken Qorma", prices: {"Plate": 500}},
+            {cat: "Sabzi & Daal", name: "Roti", prices: {"Each": 20}},
+            {cat: "Sabzi & Daal", name: "Raita", prices: {"Bowl": 40}},
+            {cat: "Sabzi & Daal", name: "Salad", prices: {"Plate": 70}},
+
+            // BBQ
+            {cat: "BBQ", name: "Chicken Tikka", prices: {"1/2 KG": 600, "1 KG": 1200}},
+            {cat: "BBQ", name: "Malai Boti", prices: {"1/2 KG": 800, "1 KG": 1600}},
+            {cat: "BBQ", name: "Chicken Kabab", prices: {"1/2 KG": 700, "1 KG": 1400}},
+            {cat: "BBQ", name: "Chicken Wings", prices: {"1/2 KG": 800, "1 KG": 1600}},
+            {cat: "BBQ", name: "Beef Kabab", prices: {"1/2 KG": 700, "1 KG": 1400}},
+            {cat: "BBQ", name: "Leg Piece", prices: {"Each": 400}},
+
+            // Fish
+            {cat: "Fish", name: "Grill Fish (Lahori)", prices: {"1/2 KG": 900, "1 KG": 1800}},
+            {cat: "Fish", name: "Fish Fry (Besan)", prices: {"1/2 KG": 600, "1 KG": 1200}},
+            {cat: "Fish", name: "Fish Fry Masala", prices: {"1/2 KG": 800, "1 KG": 1600}},
+            {cat: "Fish", name: "Chicken Pakora Fry", prices: {"1/2 KG": 500, "1 KG": 1000}},
+
+            // Tea & Soup
+            {cat: "Tea & Soup", name: "Chai (Tea)", prices: {"Cup": 70}},
+            {cat: "Tea & Soup", name: "Special Chai", prices: {"Cup": 100}},
+            {cat: "Tea & Soup", name: "Sada Soup", prices: {"Bowl": 150}},
+            {cat: "Tea & Soup", name: "Anda Soup", prices: {"Bowl": 200}},
+
+            // Juice Corner & Shakes
+            {cat: "Juice & Shakes", name: "Fresh Cream Chaat", prices: {"Large": 300}},
+            {cat: "Juice & Shakes", name: "Fruit Chaat", prices: {"Large": 300}},
+            {cat: "Juice & Shakes", name: "Mosambi Juice", prices: {"Small": 120, "Large": 160}},
+            {cat: "Juice & Shakes", name: "Malta Juice", prices: {"Small": 150, "Large": 200}},
+            {cat: "Juice & Shakes", name: "Chakotra Juice", prices: {"Small": 150, "Large": 200}},
+            {cat: "Juice & Shakes", name: "Anar Juice", prices: {"Small": 600, "Large": 800}},
+            {cat: "Juice & Shakes", name: "Apple Juice", prices: {"Small": 350, "Large": 500}},
+            {cat: "Juice & Shakes", name: "Grapes Juice", prices: {"Small": 250, "Large": 350}},
+            {cat: "Juice & Shakes", name: "Pineapple Juice", prices: {"Small": 300, "Large": 400}},
+            {cat: "Juice & Shakes", name: "Special Dry Fruit Shake", prices: {"Small": 600, "Large": 900}},
+            {cat: "Juice & Shakes", name: "Sada Dry Fruit Shake", prices: {"Small": 400, "Large": 600}},
+            {cat: "Juice & Shakes", name: "Banana & Apple Shake", prices: {"Small": 200, "Large": 250}},
+            {cat: "Juice & Shakes", name: "Khoya & Dates Shake", prices: {"Small": 250, "Large": 300}},
+            {cat: "Juice & Shakes", name: "Papaya & Dates Shake", prices: {"Small": 200, "Large": 250}},
+            {cat: "Juice & Shakes", name: "Pasta & Dates Shake", prices: {"Small": 200, "Large": 250}},
+            {cat: "Juice & Shakes", name: "Apple & Dates Shake", prices: {"Small": 200, "Large": 250}},
+            {cat: "Juice & Shakes", name: "Mango Shake", prices: {"Small": 150, "Large": 200}},
+            {cat: "Juice & Shakes", name: "Pineapple Shake", prices: {"Small": 300, "Large": 400}}
+        ];
+
+        const CATEGORIES = ["All", ...new Set(MENU.map(i => i.cat))];
+        let activeCat = "All";
+        let cart = [];
+
+        document.getElementById("brandTitle").textContent = CONFIG.name;
+        document.getElementById("brandSub").textContent = CONFIG.area;
+        document.getElementById("mapsLink").href = CONFIG.mapsQuery;
+        document.getElementById("callLink").href = "tel:" + CONFIG.whatsappNumber;
+        const videoEl = document.getElementById("promoVideo");
+        videoEl.querySelector("source").src = CONFIG.promoVideo;
+        videoEl.load();
+
+        function renderTabs() {
+            const el = document.getElementById("categoryTabs");
+            el.innerHTML = CATEGORIES.map(cat =>
+                `<button class="tab ${cat === activeCat ? "active" : ""}" onclick="selectCat('${cat.replace(/'/g, "\\'")}')">${cat}</button>`
+            ).join("");
+        }
+
+        function selectCat(cat) {
+            activeCat = cat;
+            renderTabs();
+            renderMenu();
+        }
+
+        function renderMenu() {
+            const q = document.getElementById("searchInput").value.trim().toLowerCase();
+            const filtered = MENU.filter(item => {
+                const matchCat = activeCat === "All" || item.cat === activeCat;
+                const matchQ = !q || item.name.toLowerCase().includes(q) || item.cat.toLowerCase().includes(q);
+                return matchCat && matchQ;
+            });
+
+            const grouped = {};
+            for (const item of filtered) {
+                if (!grouped[item.cat]) grouped[item.cat] = [];
+                grouped[item.cat].push(item);
+            }
+
+            const container = document.getElementById("menuContainer");
+            const cats = Object.keys(grouped);
+            if (!cats.length) {
+                container.innerHTML = `<p style="color:var(--muted);padding:20px 0;">No items found.</p>`;
+                return;
+            }
+
+            container.innerHTML = cats.map(cat => `
+        <h3 class="section-title">${cat}</h3>
+        <div class="grid">
+          ${grouped[cat].map(item => `
+            <div class="item-card">
+              <div>
+                <div class="item-name">${item.name}</div>
+                <div class="item-sub">${item.cat}</div>
+              </div>
+              <div class="variants">
+                ${Object.entries(item.prices).map(([label, price]) => `
+                  <button class="var-btn" onclick="addToCart('${item.name.replace(/'/g, "\\'")}', '${label}', ${price})">
+                    <span>${label}</span>
+                    <strong>PKR ${price.toLocaleString()}</strong>
+                  </button>
+                `).join("")}
+              </div>
+            </div>
+          `).join("")}
+        </div>
+      `).join("");
+        }
+
+        function addToCart(name, variant, price) {
+            const key = `${name} (${variant})`;
+            const existing = cart.find(c => c.key === key);
+            if (existing) existing.qty += 1;
+            else cart.push({key, name, variant, price, qty: 1});
+            updateCartUI();
+        }
+
+        function changeQty(index, delta) {
+            cart[index].qty += delta;
+            if (cart[index].qty <= 0) cart.splice(index, 1);
+            updateCartUI();
+        }
+
+        function clearCart() {
+            cart = [];
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const totalQty = cart.reduce((s, i) => s + i.qty, 0);
+            const subtotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
+
+            document.getElementById("headerCount").textContent = totalQty;
+            document.getElementById("barCount").textContent = `${totalQty} item${totalQty === 1 ? "" : "s"}`;
+            document.getElementById("barTotal").textContent = `PKR ${subtotal.toLocaleString()}`;
+            document.getElementById("drawerTotal").textContent = `PKR ${subtotal.toLocaleString()}`;
+
+            const list = document.getElementById("cartItems");
+            if (!cart.length) {
+                list.innerHTML = `<p style="color:var(--muted);">Cart is empty. Tap any rate button to add items.</p>`;
+                return;
+            }
+            list.innerHTML = cart.map((item, idx) => `
+        <div class="cart-item">
+          <div>
+            <div style="font-weight:600;font-size:0.9rem;">${item.key}</div>
+            <div style="color:var(--muted);font-size:0.82rem;">PKR ${(item.price * item.qty).toLocaleString()}</div>
+          </div>
+          <div class="qty-controls">
+            <button class="qty-btn" onclick="changeQty(${idx}, -1)">-</button>
+            <span>${item.qty}</span>
+            <button class="qty-btn" onclick="changeQty(${idx}, 1)">+</button>
+          </div>
+        </div>
+      `).join("");
+        }
+
+        function toggleCart(open) {
+            document.getElementById("cartDrawer").classList.toggle("open", open);
+        }
+        function backdropClose(e) {
+            if (e.target.id === "cartDrawer") toggleCart(false);
+        }
+
+        function sendWhatsAppOrder() {
+            if (!cart.length) return alert("Please add at least one item.");
+            const note = document.getElementById("customerNote").value.trim();
+            const subtotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
+            const lines = [
+                `Assalam-o-Alaikum, Order for *${CONFIG.name}* (${CONFIG.area}):`,
+                ...cart.map(i => `• ${i.qty}x ${i.key} — PKR ${(i.price * i.qty).toLocaleString()}`),
+                `Subtotal: *PKR ${subtotal.toLocaleString()}*`
+            ];
+            if (note) lines.push(`Details/Notes: ${note}`);
+            const url = `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(lines.join("\n"))}`;
+            window.open(url, "_blank", "noopener");
+        }
+
+        renderTabs();
+        renderMenu();
+        updateCartUI();
+    </script>
+</body>
+
+</html>
